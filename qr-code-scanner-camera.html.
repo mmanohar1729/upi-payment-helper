@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QR Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <h2>Scan QR Code</h2>
+  <div id="reader" style="width:300px"></div>
+
+  <script>
+    const scanner = new Html5Qrcode("reader");
+
+    Html5Qrcode.getCameras().then(cameras => {
+      if (cameras.length > 0) {
+        scanner.start(
+          cameras[0].id,
+          { fps: 10, qrbox: 250 },
+          qrCodeMessage => {
+            alert("QR Code: " + qrCodeMessage);
+            scanner.stop();
+          },
+          errorMessage => {}
+        );
+      }
+    }).catch(error => alert("Camera permission required"));
+  </script>
+</body>
+</html>
