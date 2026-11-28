@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Payment</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eaf1ff;
+  padding: 30px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: auto;
+}
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+button {
+  background: #2458d3;
+  color: white;
+  border: none;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>UPI Payment</h1>
+<p>Page 1 - Enter Amount</p>
+
+<input type="number" id="amount"
+placeholder="Enter amount (₹)" min="1">
+
+<button onclick="nextPage()">Next</button>
+</div>
+
+<script>
+function nextPage() {
+  let amount = Number(document.getElementById("amount").value);
+
+  if (amount <= 0 || !Number.isFinite(amount)) {
+    alert("Enter a valid amount");
+    return;
+  }
+
+  window.location.href =
+    "receiver.html?amount=" + amount;
+}
+</script>
+
+</body>
+</html>
